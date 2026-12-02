@@ -1,0 +1,17 @@
+[
+    {
+        "customerName": "CUST_1",
+        "month": "2026-11",
+        "invoiceNo": "26-27-001"
+    },
+    {
+        "customerName": "CUST_2",
+        "month": "2026-11",
+        "invoiceNo": "26-27-002"
+    },
+    {
+        "customerName": "CUST_3",
+        "month": "2026-11",
+        "invoiceNo": "26-27-003"
+    }
+]

@@ -1,0 +1,34 @@
+[
+    {
+        "customerName": "CUST_1",
+        "date": "2026-12-01",
+        "amt": 881,
+        "mode": "UPI",
+        "mo": "2026-11",
+        "note": "UPI ref 6335001122"
+    },
+    {
+        "customerName": "CUST_1",
+        "date": "2026-12-02",
+        "amt": 200,
+        "mode": "Cash",
+        "mo": "2026-12",
+        "note": "Part payment"
+    },
+    {
+        "customerName": "CUST_2",
+        "date": "2026-11-30",
+        "amt": 437,
+        "mode": "Bank transfer",
+        "mo": "2026-11",
+        "note": "NEFT"
+    },
+    {
+        "customerName": "CUST_3",
+        "date": "2026-12-01",
+        "amt": 300,
+        "mode": "Cash",
+        "mo": "2026-11",
+        "note": "Part payment"
+    }
+]

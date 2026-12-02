@@ -1,0 +1,370 @@
+{
+  "shop": {
+    "name": "PressKart",
+    "phone": "9876500000"
+  },
+  "defaultCustomer": "CUST_1",
+  "fyCounters": {
+    "26-27": 3
+  },
+  "customers": [
+    {
+      "name": "CUST_1",
+      "phone": "9800000001",
+      "addr": "Flat 101, Sunrise Apartments, MG Road",
+      "name2": "Contact 1B",
+      "phone2": "9800000101",
+      "rates": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "name": "CUST_2",
+      "phone": "9800000002",
+      "addr": "22 Lakeview Residency, Ring Road",
+      "name2": "",
+      "phone2": "",
+      "rates": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "name": "CUST_3",
+      "phone": "9800000003",
+      "addr": "B-14 Green Park Society",
+      "name2": "Contact 3B",
+      "phone2": "9800000103",
+      "rates": {
+        "iron": 8,
+        "kanji": 15,
+        "saree": 22,
+        "wash": 55,
+        "others": 5
+      }
+    },
+    {
+      "name": "CUST_4",
+      "phone": "9800000004",
+      "addr": "405 Lotus Towers",
+      "name2": "",
+      "phone2": "",
+      "rates": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "name": "CUST_5",
+      "phone": "9800000005",
+      "addr": "12 Oak Street, Sector 4",
+      "name2": "",
+      "phone2": "",
+      "rates": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "name": "CUST_6",
+      "phone": "9800000006",
+      "addr": "88 Riverfront Enclave",
+      "name2": "",
+      "phone2": "",
+      "rates": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    }
+  ],
+  "entries": [
+    {
+      "customerName": "CUST_1",
+      "date": "2026-11-01",
+      "month": "2026-11",
+      "iron": 0,
+      "kanji": 5,
+      "saree": 2,
+      "wash": 10,
+      "others": 1,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_1",
+      "date": "2026-11-02",
+      "month": "2026-11",
+      "iron": 5,
+      "kanji": 5,
+      "saree": 0,
+      "wash": 0,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_1",
+      "date": "2026-11-03",
+      "month": "2026-11",
+      "iron": 6,
+      "kanji": 0,
+      "saree": 0,
+      "wash": 0,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_1",
+      "date": "2026-11-04",
+      "month": "2026-11",
+      "iron": 7,
+      "kanji": 0,
+      "saree": 0,
+      "wash": 0,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_1",
+      "date": "2026-11-05",
+      "month": "2026-11",
+      "iron": 10,
+      "kanji": 0,
+      "saree": 0,
+      "wash": 0,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_1",
+      "date": "2026-12-01",
+      "month": "2026-12",
+      "iron": 12,
+      "kanji": 2,
+      "saree": 1,
+      "wash": 3,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_1",
+      "date": "2026-12-02",
+      "month": "2026-12",
+      "iron": 8,
+      "kanji": 0,
+      "saree": 2,
+      "wash": 0,
+      "others": 2,
+      "r": {
+        "iron": 8,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_2",
+      "date": "2026-11-10",
+      "month": "2026-11",
+      "iron": 15,
+      "kanji": 3,
+      "saree": 2,
+      "wash": 2,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_2",
+      "date": "2026-11-18",
+      "month": "2026-11",
+      "iron": 10,
+      "kanji": 0,
+      "saree": 1,
+      "wash": 1,
+      "others": 2,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_2",
+      "date": "2026-12-01",
+      "month": "2026-12",
+      "iron": 9,
+      "kanji": 4,
+      "saree": 0,
+      "wash": 2,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_3",
+      "date": "2026-11-12",
+      "month": "2026-11",
+      "iron": 20,
+      "kanji": 4,
+      "saree": 3,
+      "wash": 4,
+      "others": 1,
+      "r": {
+        "iron": 8,
+        "kanji": 15,
+        "saree": 22,
+        "wash": 55,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_3",
+      "date": "2026-12-02",
+      "month": "2026-12",
+      "iron": 10,
+      "kanji": 2,
+      "saree": 1,
+      "wash": 2,
+      "others": 0,
+      "r": {
+        "iron": 8,
+        "kanji": 15,
+        "saree": 22,
+        "wash": 55,
+        "others": 5
+      }
+    },
+    {
+      "customerName": "CUST_4",
+      "date": "2026-12-01",
+      "month": "2026-12",
+      "iron": 6,
+      "kanji": 1,
+      "saree": 0,
+      "wash": 1,
+      "others": 0,
+      "r": {
+        "iron": 7,
+        "kanji": 14,
+        "saree": 20,
+        "wash": 50,
+        "others": 5
+      }
+    }
+  ],
+  "payments": [
+    {
+      "customerName": "CUST_1",
+      "date": "2026-12-01",
+      "amt": 881,
+      "mode": "UPI",
+      "mo": "2026-11",
+      "note": "UPI ref 6335001122"
+    },
+    {
+      "customerName": "CUST_1",
+      "date": "2026-12-02",
+      "amt": 200,
+      "mode": "Cash",
+      "mo": "2026-12",
+      "note": "Part payment"
+    },
+    {
+      "customerName": "CUST_2",
+      "date": "2026-11-30",
+      "amt": 437,
+      "mode": "Bank transfer",
+      "mo": "2026-11",
+      "note": "NEFT"
+    },
+    {
+      "customerName": "CUST_3",
+      "date": "2026-12-01",
+      "amt": 300,
+      "mode": "Cash",
+      "mo": "2026-11",
+      "note": "Part payment"
+    }
+  ],
+  "invoices": [
+    {
+      "customerName": "CUST_1",
+      "month": "2026-11",
+      "invoiceNo": "26-27-001"
+    },
+    {
+      "customerName": "CUST_2",
+      "month": "2026-11",
+      "invoiceNo": "26-27-002"
+    },
+    {
+      "customerName": "CUST_3",
+      "month": "2026-11",
+      "invoiceNo": "26-27-003"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+    {
+        "name": "CUST_1",
+        "phone": "9800000001",
+        "addr": "Flat 101, Sunrise Apartments, MG Road",
+        "name2": "Contact 1B",
+        "phone2": "9800000101",
+        "rates": {
+            "iron": 7,
+            "kanji": 14,
+            "saree": 20,
+            "wash": 50,
+            "others": 5
+        }
+    },
+    {
+        "name": "CUST_2",
+        "phone": "9800000002",
+        "addr": "22 Lakeview Residency, Ring Road",
+        "name2": "",
+        "phone2": "",
+        "rates": {
+            "iron": 7,
+            "kanji": 14,
+            "saree": 20,
+            "wash": 50,
+            "others": 5
+        }
+    },
+    {
+        "name": "CUST_3",
+        "phone": "9800000003",
+        "addr": "B-14 Green Park Society",
+        "name2": "Contact 3B",
+        "phone2": "9800000103",
+        "rates": {
+            "iron": 8,
+            "kanji": 15,
+            "saree": 22,
+            "wash": 55,
+            "others": 5
+        }
+    },
+    {
+        "name": "CUST_4",
+        "phone": "9800000004",
+        "addr": "405 Lotus Towers",
+        "name2": "",
+        "phone2": "",
+        "rates": {
+            "iron": 7,
+            "kanji": 14,
+            "saree": 20,
+            "wash": 50,
+            "others": 5
+        }
+    },
+    {
+        "name": "CUST_5",
+        "phone": "9800000005",
+        "addr": "12 Oak Street, Sector 4",
+        "name2": "",
+        "phone2": "",
+        "rates": {
+            "iron": 7,
+            "kanji": 14,
+            "saree": 20,
+            "wash": 50,
+            "others": 5
+        }
+    },
+    {
+        "name": "CUST_6",
+        "phone": "9800000006",
+        "addr": "88 Riverfront Enclave",
+        "name2": "",
+        "phone2": "",
+        "rates": {
+            "iron": 7,
+            "kanji": 14,
+            "saree": 20,
+            "wash": 50,
+            "others": 5
+        }
+    }
+]
