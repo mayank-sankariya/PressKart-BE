@@ -6,6 +6,13 @@ import { Invoice } from '../models/Invoice.js';
 import { getOrCreateSettings } from '../utils/settingsHelper.js';
 import { seedDatabase } from '../seed/seedService.js';
 import { SERVICE_KEYS, DEFAULT_RATES } from '../constants/services.js';
+import {
+  asTrimmedString,
+  isValidMonthStr,
+  isValidObjectId,
+  sendValidation,
+  validatePhone,
+} from '../utils/validation.js';
 
 const router = Router();
 
@@ -155,11 +162,17 @@ router.get('/', async (req, res, next) => {
  */
 router.put('/shop', async (req, res, next) => {
   try {
+    const errors = {};
+    const name = asTrimmedString(req.body.name);
+    if (!name) errors.name = 'Shop name is required';
+    else if (name.length > 120) errors.name = 'Shop name must be 120 characters or less';
+
+    const phoneResult = validatePhone(req.body.phone, { label: 'Phone' });
+    if (phoneResult.error) errors.phone = phoneResult.error;
+    if (Object.keys(errors).length > 0) return sendValidation(res, errors);
+
     const settings = await getOrCreateSettings();
-    settings.shop = {
-      name: String(req.body.name ?? ''),
-      phone: String(req.body.phone ?? ''),
-    };
+    settings.shop = { name, phone: phoneResult.value };
     await settings.save();
     res.json({ shop: settings.shop });
   } catch (err) {
@@ -174,6 +187,12 @@ router.put('/shop', async (req, res, next) => {
 router.put('/current-customer', async (req, res, next) => {
   try {
     const { customerId } = req.body;
+    if (customerId !== null && customerId !== undefined && customerId !== '' && !isValidObjectId(customerId)) {
+      return res.status(400).json({
+        error: 'Invalid customer id',
+        errors: { customerId: 'Invalid customer id' },
+      });
+    }
     const settings = await getOrCreateSettings();
     settings.currentCustomerId = customerId || null;
     await settings.save();
@@ -190,8 +209,8 @@ router.put('/current-customer', async (req, res, next) => {
 router.put('/current-month', async (req, res, next) => {
   try {
     const { month } = req.body;
-    if (!/^\d{4}-\d{2}$/.test(month || '')) {
-      return res.status(400).json({ error: 'month must be in YYYY-MM format' });
+    if (!isValidMonthStr(month)) {
+      return sendValidation(res, { month: 'Month must be a valid YYYY-MM value' });
     }
     const settings = await getOrCreateSettings();
     settings.currentMonth = month;
