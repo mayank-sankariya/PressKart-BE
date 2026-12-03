@@ -17,6 +17,10 @@ export function createApp() {
   );
   app.use(express.json());
 
+  app.get('/', (_req, res) => {
+    res.json({ ok: true, service: 'presskart-api', message: 'Use /api/health or /api/state' });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, service: 'presskart-api' });
   });
