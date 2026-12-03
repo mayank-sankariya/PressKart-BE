@@ -5,6 +5,13 @@ import { Payment } from '../models/Payment.js';
 import { Invoice } from '../models/Invoice.js';
 import { getOrCreateSettings } from '../utils/settingsHelper.js';
 import { DEFAULT_RATES, SERVICE_KEYS } from '../constants/services.js';
+import {
+  asTrimmedString,
+  isValidObjectId,
+  sendValidation,
+  validatePhone,
+  validateRates,
+} from '../utils/validation.js';
 
 const router = Router();
 
@@ -19,18 +26,35 @@ router.get('/', async (_req, res, next) => {
 
 router.post('/', async (req, res, next) => {
   try {
-    const name = String(req.body.name || '').trim();
-    if (!name) {
-      return res.status(400).json({ error: 'Customer name is required' });
+    const errors = {};
+    const name = asTrimmedString(req.body.name);
+    if (!name) errors.name = 'Customer name is required';
+    else if (name.length > 120) errors.name = 'Customer name must be 120 characters or less';
+
+    const phoneResult = validatePhone(req.body.phone, { label: 'Mobile number' });
+    if (phoneResult.error) errors.phone = phoneResult.error;
+    const phone2Result = validatePhone(req.body.phone2, { label: 'Secondary mobile number' });
+    if (phone2Result.error) errors.phone2 = phone2Result.error;
+
+    const addr = asTrimmedString(req.body.addr);
+    const name2 = asTrimmedString(req.body.name2);
+    if (addr.length > 500) errors.addr = 'Address must be 500 characters or less';
+    if (name2.length > 120) errors.name2 = 'Secondary contact name must be 120 characters or less';
+
+    const { value: rates, errors: rateErrors } = validateRates(req.body.rates, SERVICE_KEYS);
+    Object.assign(errors, rateErrors);
+
+    if (Object.keys(errors).length > 0) {
+      return sendValidation(res, errors);
     }
 
     const customer = await Customer.create({
       name,
-      phone: String(req.body.phone || '').trim(),
-      addr: String(req.body.addr || '').trim(),
-      name2: String(req.body.name2 || '').trim(),
-      phone2: String(req.body.phone2 || '').trim(),
-      rates: { ...DEFAULT_RATES, ...(req.body.rates || {}) },
+      phone: phoneResult.value,
+      addr,
+      name2,
+      phone2: phone2Result.value,
+      rates: { ...DEFAULT_RATES, ...rates },
     });
 
     const settings = await getOrCreateSettings();
@@ -45,9 +69,29 @@ router.post('/', async (req, res, next) => {
 
 router.put('/:id', async (req, res, next) => {
   try {
-    const name = String(req.body.name || '').trim();
-    if (!name) {
-      return res.status(400).json({ error: 'Customer name is required' });
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid customer id', errors: { id: 'Invalid customer id' } });
+    }
+    const errors = {};
+    const name = asTrimmedString(req.body.name);
+    if (!name) errors.name = 'Customer name is required';
+    else if (name.length > 120) errors.name = 'Customer name must be 120 characters or less';
+
+    const phoneResult = validatePhone(req.body.phone, { label: 'Mobile number' });
+    if (phoneResult.error) errors.phone = phoneResult.error;
+    const phone2Result = validatePhone(req.body.phone2, { label: 'Secondary mobile number' });
+    if (phone2Result.error) errors.phone2 = phone2Result.error;
+
+    const addr = asTrimmedString(req.body.addr);
+    const name2 = asTrimmedString(req.body.name2);
+    if (addr.length > 500) errors.addr = 'Address must be 500 characters or less';
+    if (name2.length > 120) errors.name2 = 'Secondary contact name must be 120 characters or less';
+
+    const { value: rates, errors: rateErrors } = validateRates(req.body.rates, SERVICE_KEYS);
+    Object.assign(errors, rateErrors);
+
+    if (Object.keys(errors).length > 0) {
+      return sendValidation(res, errors);
     }
 
     const customer = await Customer.findById(req.params.id);
@@ -56,17 +100,13 @@ router.put('/:id', async (req, res, next) => {
     }
 
     customer.name = name;
-    customer.phone = String(req.body.phone || '').trim();
-    customer.addr = String(req.body.addr || '').trim();
-    customer.name2 = String(req.body.name2 || '').trim();
-    customer.phone2 = String(req.body.phone2 || '').trim();
+    customer.phone = phoneResult.value;
+    customer.addr = addr;
+    customer.name2 = name2;
+    customer.phone2 = phone2Result.value;
 
     if (req.body.rates && typeof req.body.rates === 'object') {
-      for (const key of SERVICE_KEYS) {
-        if (req.body.rates[key] !== undefined) {
-          customer.rates[key] = Math.max(0, Number(req.body.rates[key]) || 0);
-        }
-      }
+      customer.rates = { ...customer.rates, ...rates };
     }
 
     await customer.save();
@@ -79,6 +119,9 @@ router.put('/:id', async (req, res, next) => {
 router.delete('/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid customer id', errors: { id: 'Invalid customer id' } });
+    }
     const deleted = await Customer.findByIdAndDelete(id);
     if (!deleted) {
       return res.status(404).json({ error: 'Customer not found' });

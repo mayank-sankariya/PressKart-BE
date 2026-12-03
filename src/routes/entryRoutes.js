@@ -1,6 +1,13 @@
 import { Router } from 'express';
 import { Entry } from '../models/Entry.js';
 import { SERVICE_KEYS } from '../constants/services.js';
+import {
+  isValidDateStr,
+  isValidMonthStr,
+  isValidObjectId,
+  parsePositiveNumber,
+  sendValidation,
+} from '../utils/validation.js';
 
 const router = Router();
 
@@ -11,9 +18,10 @@ const router = Router();
 router.get('/', async (req, res, next) => {
   try {
     const { customerId, month } = req.query;
-    if (!customerId) {
-      return res.status(400).json({ error: 'customerId query parameter is required' });
-    }
+    const errors = {};
+    if (!isValidObjectId(customerId)) errors.customerId = 'A valid customerId query parameter is required';
+    if (month && !isValidMonthStr(month)) errors.month = 'month must be a valid YYYY-MM value';
+    if (Object.keys(errors).length > 0) return sendValidation(res, errors);
     const query = { customerId };
     if (month) {
       query.month = month;
@@ -32,22 +40,36 @@ router.get('/', async (req, res, next) => {
 router.put('/:customerId/:date', async (req, res, next) => {
   try {
     const { customerId, date } = req.params;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      return res.status(400).json({ error: 'Date must be in YYYY-MM-DD format' });
-    }
+    const errors = {};
+    if (!isValidObjectId(customerId)) errors.customerId = 'Invalid customer id';
+    if (!isValidDateStr(date)) errors.date = 'Date must be a valid YYYY-MM-DD value';
+    if (Object.keys(errors).length > 0) return sendValidation(res, errors);
 
-    const payload = {
-      customerId,
-      date,
-      month: date.slice(0, 7),
-      r: {},
-    };
+    const payload = { customerId, date, month: date.slice(0, 7), r: {} };
 
     for (const key of SERVICE_KEYS) {
-      payload[key] = Math.max(0, Number(req.body[key]) || 0);
+      const countResult = parsePositiveNumber(req.body[key] ?? 0, {
+        min: 0,
+        max: 100000,
+        allowZero: true,
+      });
+      if (countResult.error) {
+        errors[key] = `Count ${countResult.error}`;
+      } else {
+        payload[key] = countResult.value;
+      }
+
       const rateVal = req.body.r?.[key];
-      payload.r[key] = rateVal !== undefined && rateVal !== null && rateVal !== '' ? Number(rateVal) : null;
+      if (rateVal === undefined || rateVal === null || rateVal === '') {
+        payload.r[key] = null;
+      } else {
+        const rateResult = parsePositiveNumber(rateVal, { min: 0, max: 100000, allowZero: true });
+        if (rateResult.error) errors[`rates.${key}`] = `Rate ${rateResult.error}`;
+        else payload.r[key] = rateResult.value;
+      }
     }
+
+    if (Object.keys(errors).length > 0) return sendValidation(res, errors);
 
     const entry = await Entry.findOneAndUpdate(
       { customerId, date },
@@ -68,6 +90,10 @@ router.put('/:customerId/:date', async (req, res, next) => {
 router.delete('/:customerId/:date', async (req, res, next) => {
   try {
     const { customerId, date } = req.params;
+    const errors = {};
+    if (!isValidObjectId(customerId)) errors.customerId = 'Invalid customer id';
+    if (!isValidDateStr(date)) errors.date = 'Date must be a valid YYYY-MM-DD value';
+    if (Object.keys(errors).length > 0) return sendValidation(res, errors);
     await Entry.findOneAndDelete({ customerId, date });
     res.json({ deleted: true, customerId, date });
   } catch (err) {

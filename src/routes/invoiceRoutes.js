@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { Invoice } from '../models/Invoice.js';
 import { getOrCreateSettings, fyOf } from '../utils/settingsHelper.js';
+import { isValidMonthStr, isValidObjectId, sendValidation } from '../utils/validation.js';
 
 const router = Router();
 
@@ -11,9 +12,10 @@ const router = Router();
 router.post('/assign', async (req, res, next) => {
   try {
     const { customerId, month } = req.body;
-    if (!customerId || !month) {
-      return res.status(400).json({ error: 'customerId and month are required' });
-    }
+    const errors = {};
+    if (!isValidObjectId(customerId)) errors.customerId = 'A valid customerId is required';
+    if (!isValidMonthStr(month)) errors.month = 'month must be a valid YYYY-MM value';
+    if (Object.keys(errors).length > 0) return sendValidation(res, errors);
 
     const existing = await Invoice.findOne({ customerId, month });
     if (existing) {
